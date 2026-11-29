@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=ASTRO A50
+GenericName=Headset Settings
+Comment=Equalizer, microphone and base station settings for the ASTRO A50
+Exec=/home/syber/Desktop/astro/astro-cc/astro-cc
+Icon=audio-headset
+Terminal=false
+Categories=AudioVideo;Audio;Settings;HardwareSettings;
+Keywords=astro;a50;headset;equalizer;
+StartupWMClass=astro-cc
