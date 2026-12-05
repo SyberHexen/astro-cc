@@ -1,1 +1,6 @@
 __pycache__/
+packaging/arch/*
+!packaging/arch/PKGBUILD
+dist/
+build/
+*.egg-info/

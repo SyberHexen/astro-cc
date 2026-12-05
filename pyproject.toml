@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "astro-cc"
+dynamic = ["version"]
+description = "Linux settings app and tray for the ASTRO A50 Gen 4 wireless headset"
+readme = "README.md"
+requires-python = ">=3.10"
+# PyGObject, GTK 3, XApp, libnotify, Pango and pycairo come from the distribution.
+dependencies = []
+
+[project.gui-scripts]
+astro-cc = "astrocc.cli:main"
+
+[tool.setuptools]
+packages = ["astrocc"]
+
+[tool.setuptools.dynamic]
+version = {attr = "astrocc.__version__"}

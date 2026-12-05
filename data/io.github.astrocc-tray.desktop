@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
 Name=ASTRO A50 tray
-Comment=Headset battery in the tray
-Exec=/home/syber/Desktop/astro/astro-cc/astro-cc --tray
+Comment=Headset battery and game/voice mix in the tray
+Exec=astro-cc --tray
 Icon=audio-headset
 Terminal=false
 NoDisplay=true
