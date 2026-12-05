@@ -5,7 +5,7 @@ pkgver=0.1.0.r1.g0000000
 pkgrel=1
 pkgdesc="Settings app and tray for the ASTRO A50 Gen 4 wireless headset"
 arch=('any')
-license=('LicenseRef-unknown')  # no license chosen yet; data/audio/alsa-card-profile is LGPL-2.1-or-later
+license=('GPL-3.0-or-later' 'LGPL-2.1-or-later')  # LGPL: data/audio/alsa-card-profile
 depends=(
   'gtk3'
   'libnotify'
@@ -45,6 +45,7 @@ package() {
   install -Dm644 data/io.github.astrocc.desktop -t "$pkgdir/usr/share/applications/"
   install -Dm644 data/70-astro-a50.rules -t "$pkgdir/usr/lib/udev/rules.d/"
   install -Dm644 README.md -t "$pkgdir/usr/share/doc/$_pkgname/"
+  install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$_pkgname/"
   cp -r data/audio "$pkgdir/usr/share/doc/$_pkgname/audio"
   find "$pkgdir/usr/share/doc/$_pkgname/audio" -type d -exec chmod 755 {} + -o -type f -exec chmod 644 {} +
 }

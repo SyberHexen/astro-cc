@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Andrew Hexen
 """Generated symbolic tray icons: a small gauge whose needle shows the game/voice mix.
 
 Voice is on the left end of the arc, game on the right, a tick marks the middle. The icons

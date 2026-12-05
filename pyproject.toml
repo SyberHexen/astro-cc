@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,6 +8,8 @@ dynamic = ["version"]
 description = "Linux settings app and tray for the ASTRO A50 Gen 4 wireless headset"
 readme = "README.md"
 requires-python = ">=3.10"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
 # PyGObject, GTK 3, XApp, libnotify, Pango and pycairo come from the distribution.
 dependencies = []
 

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Andrew Hexen
 """hidraw transport for ASTRO devices (vendor page 0xff32, report ID 2)."""
 
 import errno

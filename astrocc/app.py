@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Andrew Hexen
 """GTK 3 front end for ASTRO A50 Gen 4 settings."""
 
 import copy

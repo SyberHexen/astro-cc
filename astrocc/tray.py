@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Andrew Hexen
 """Tray icon (XApp.StatusIcon) with headset battery, quick EQ switch and low-battery alerts."""
 
 import gi

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Andrew Hexen
 """Command line entry point: GUI/tray by default, plus diagnostic modes."""
 
 import os

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Andrew Hexen
 """Wide tray image: battery icon + percentage on top, V▮▮▯▯G game/voice bar below.
 
 The Cinnamon xapp-status applet lets full-colour *image files* grow horizontally in a

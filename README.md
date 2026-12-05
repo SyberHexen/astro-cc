@@ -116,3 +116,15 @@ LS31), and PipeWire updates to that file don't reach you while it exists.
   IDs, noise gate / mic EQ values, live/saved copies, status bits, headset firmware commands.
 - The `alsa-card-profile` files in `data/audio/` are modified copies of PulseAudio's /
   PipeWire's `usb-gaming-headset` profile files (LGPL-2.1-or-later, headers kept).
+
+## License
+
+Copyright (C) 2026 Andrew Hexen
+
+astro-cc is free software: you can redistribute it and/or modify it under the terms of the GNU
+General Public License as published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version. See [LICENSE](LICENSE).
+
+The files in `data/audio/alsa-card-profile/` are derived from PulseAudio / PipeWire and remain
+under the GNU Lesser General Public License 2.1 or later (see their headers).
+

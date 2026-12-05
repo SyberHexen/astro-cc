@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Andrew Hexen
 """Background thread that owns the device.
 
 The UI never talks to hidraw directly: reads and writes are queued here and

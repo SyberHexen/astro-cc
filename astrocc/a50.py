@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Andrew Hexen
 """ASTRO A50 Gen 4 (Mimas, PIDs 0x2a / 0x2c) command set.
 
 Reverse-engineered from ASTRO Command Center (Win32/Qt, 2021, class AstroA50Mimas*) and

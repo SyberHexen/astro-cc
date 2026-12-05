@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Andrew Hexen
 """App preferences (~/.config/astro-cc/settings.ini) and the login autostart entry."""
 
 import os
