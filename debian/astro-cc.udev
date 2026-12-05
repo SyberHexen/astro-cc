@@ -1,0 +1,2 @@
+# Let the logged-in user talk to ASTRO A50 base stations over hidraw
+KERNEL=="hidraw*", ATTRS{idVendor}=="9886", ATTRS{idProduct}=="002a|002c", TAG+="uaccess"

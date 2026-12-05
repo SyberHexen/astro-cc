@@ -1,0 +1,130 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Andrew Hexen
+#
+# Push a tag vX.Y.Z (matching astrocc/__init__.py) to build and publish a release.
+# Run it manually (Actions > Release > Run workflow) to build the packages without releasing.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Python packages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check the tag matches the version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          version=$(python -c 'import re; print(re.search(r"\"(.+)\"", open("astrocc/__init__.py").read())[1])')
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::tag $GITHUB_REF_NAME does not match astrocc/__init__.py version $version"
+            exit 1
+          fi
+          debver=$(head -1 debian/changelog | sed -E 's/.*\(([^-)]+)-[^)]*\).*/\1/')
+          if [ "$debver" != "$version" ]; then
+            echo "::error::debian/changelog version $debver does not match $version"
+            exit 1
+          fi
+
+      - name: Compile check
+        run: python -m compileall -q astrocc
+
+      - name: Build wheel and sdist
+        run: |
+          python -m pip install --upgrade build
+          python -m build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: python
+          path: dist/*
+          if-no-files-found: error
+
+  arch:
+    name: Arch package
+    runs-on: ubuntu-latest
+    container: archlinux:base-devel
+    steps:
+      - name: Install build tools
+        run: pacman -Syu --noconfirm --needed git python python-build python-installer python-setuptools python-wheel
+
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: makepkg
+        # makepkg refuses to run as root. Runtime dependencies are not needed to build (-d).
+        run: |
+          useradd -m builder
+          chown -R builder: "$GITHUB_WORKSPACE"
+          su builder -c "git config --global --add safe.directory '*' && cd '$GITHUB_WORKSPACE/packaging/arch' && makepkg -d --noconfirm"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arch
+          path: packaging/arch/*.pkg.tar.zst
+          if-no-files-found: error
+
+  deb:
+    name: Debian package
+    runs-on: ubuntu-latest
+    container: ubuntu:24.04
+    steps:
+      - name: Install build tools
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends build-essential debhelper dh-python python3 git ca-certificates
+
+      - uses: actions/checkout@v4
+
+      - name: dpkg-buildpackage
+        run: |
+          dpkg-buildpackage -us -uc -b
+          mkdir -p deb && mv ../*.deb deb/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deb
+          path: deb/*.deb
+          if-no-files-found: error
+
+  release:
+    name: GitHub release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [python, arch, deb]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: assets
+          merge-multiple: true
+
+      - name: Checksums
+        working-directory: assets
+        run: sha256sum * > SHA256SUMS
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" assets/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "astro-cc ${GITHUB_REF_NAME#v}" \
+            --generate-notes \
+            --verify-tag

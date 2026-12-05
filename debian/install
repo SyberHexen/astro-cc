@@ -1,0 +1,3 @@
+astro-cc usr/share/astro-cc/
+astrocc/*.py usr/share/astro-cc/astrocc/
+data/io.github.astrocc.desktop usr/share/applications/

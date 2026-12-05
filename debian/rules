@@ -1,0 +1,13 @@
+#!/usr/bin/make -f
+# Pure Python app installed as a private module tree in /usr/share/astro-cc
+# (no setuptools build, so it works with the setuptools of older releases).
+%:
+	dh $@ --with python3
+
+override_dh_auto_build:
+	python3 -m compileall -q astrocc
+
+override_dh_auto_install:
+
+override_dh_python3:
+	dh_python3 /usr/share/astro-cc

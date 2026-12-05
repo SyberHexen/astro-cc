@@ -20,24 +20,35 @@ protocol and is not supported.
 
 ## Install
 
-### Arch Linux (PKGBUILD)
+Packages for each version are on the [Releases](https://github.com/SyberHexen/astro-cc/releases)
+page: a `.deb` (Debian, Ubuntu, Linux Mint), an Arch package and the Python wheel / source
+tarball, with `SHA256SUMS`.
 
-A `PKGBUILD` is in [`packaging/arch/`](packaging/arch/PKGBUILD). From a clone:
+### Debian / Ubuntu / Linux Mint
+
+    sudo apt install ./astro-cc_*_all.deb
+
+apt pulls in the dependencies (PyGObject, GTK 3, XApp, libnotify). The package installs the
+`astro-cc` command, the menu entry and the udev rule (`/usr/lib/udev/rules.d/60-astro-cc.rules`);
+the audio examples go to `/usr/share/doc/astro-cc/examples/audio/`. Build it yourself from a
+clone with `dpkg-buildpackage -us -uc -b` (needs `debhelper dh-python`).
+
+### Arch Linux
+
+    sudo pacman -U astro-cc-git-*.pkg.tar.zst
+
+or build from a clone with the [`PKGBUILD`](packaging/arch/PKGBUILD):
 
     cd packaging/arch
     makepkg -si
 
-It builds the git `HEAD` of this repository and installs the `astro-cc` command, the menu entry
-and the udev rule.
+It builds the git `HEAD` of the checkout and installs the `astro-cc` command, the menu entry,
+the udev rule and the audio examples (`/usr/share/doc/astro-cc/audio/`).
 
 ### Other distributions
 
 Install the runtime dependencies from your distribution: Python ≥ 3.10, PyGObject, GTK 3,
-XApp (for the tray), libnotify, Pango and pycairo. Debian/Ubuntu/Mint:
-
-    sudo apt install python3-gi python3-gi-cairo gir1.2-gtk-3.0 gir1.2-xapp-1.0 gir1.2-notify-0.7
-
-Then install the app and its system files:
+XApp (for the tray), libnotify, Pango and pycairo. Then install the app and its system files:
 
     pip install --user .                     # or: pipx install --system-site-packages .
     sudo install -Dm644 data/70-astro-a50.rules /usr/lib/udev/rules.d/70-astro-a50.rules
@@ -107,6 +118,17 @@ LS31), and PipeWire updates to that file don't reach you while it exists.
 - The headset's volume wheel and mic mute are not reported to the PC.
 - Base LED brightness (0x75/0x79) is stored by the base but has no visible effect on this
   hardware, so the app doesn't show it; `astro-cc --led-test` repeats the test.
+
+## Releasing
+
+1. Set the version in `astrocc/__init__.py` and add a `debian/changelog` entry with the same
+   version (`dch -v X.Y.Z-1`).
+2. Commit, then tag and push: `git tag -s vX.Y.Z -m "astro-cc X.Y.Z" && git push origin vX.Y.Z`
+   (`-a` instead of `-s` for an unsigned tag).
+
+The [Release workflow](.github/workflows/release.yml) checks that the tag matches both versions,
+builds the wheel / sdist, the `.deb` (Ubuntu 24.04) and the Arch package, and publishes them
+with `SHA256SUMS` as a GitHub release. Running the workflow by hand only builds the packages.
 
 ## Credits
 
