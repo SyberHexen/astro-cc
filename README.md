@@ -123,8 +123,7 @@ LS31), and PipeWire updates to that file don't reach you while it exists.
 
 1. Set the version in `astrocc/__init__.py` and add a `debian/changelog` entry with the same
    version (`dch -v X.Y.Z-1`).
-2. Commit, then tag and push: `git tag -s vX.Y.Z -m "astro-cc X.Y.Z" && git push origin vX.Y.Z`
-   (`-a` instead of `-s` for an unsigned tag).
+2. Commit, then tag and push: `git tag -a vX.Y.Z -m "astro-cc X.Y.Z" && git push origin vX.Y.Z`.
 
 The [Release workflow](.github/workflows/release.yml) checks that the tag matches both versions,
 builds the wheel / sdist, the `.deb` (Ubuntu 24.04) and the Arch package, and publishes them
