@@ -90,7 +90,7 @@ second while the window is open.
 
 The A50 shows up as two outputs, **Game** and **Chat**, and the headset's balance buttons fade
 between them; at full game the Chat output is silent, at full voice the Game output is. Desktop
-audio should go to Game and voice apps to Chat. Stock PipeWire setups get this wrong in three
+audio should go to Game and voice apps to Chat. Stock PipeWire setups get this wrong in a few
 ways, and [`data/audio/`](data/audio/) has optional user configs for each (installed by the
 package to `/usr/share/doc/astro-cc/audio/`, never activated automatically):
 
@@ -98,6 +98,7 @@ package to `/usr/share/doc/astro-cc/audio/`, never activated automatically):
 |---|---|---|
 | Chat becomes the default output (WirePlumber ranks it 1100 vs 828 for Game and ignores the profile's `intended_roles = phone` hint) | `wireplumber.conf.d/51-astro-a50-game-default.conf` | `~/.config/wireplumber/wireplumber.conf.d/` |
 | Voice apps play on the default (Game) output | `pipewire-pulse.conf.d/51-astro-a50-voice-chat.conf` (Discord, Vesktop, WebCord, Legcord, TeamSpeak, Mumble) | `~/.config/pipewire/pipewire-pulse.conf.d/` |
+| Discord 2.0 (the Rust client) plays on the Game output: it talks to PipeWire directly, so the pipewire-pulse rule above doesn't reach it. Keep Discord's own Output Device on Game (Chat there makes others hear an echo) | `client.conf.d/51-astro-a50-discord-chat.conf` | `~/.config/pipewire/client.conf.d/` (then restart Discord) |
 | Cinnamon's / GNOME's sound menu shows one "Headphones" entry for both outputs (they share one port), so it can only select one of them | `alsa-card-profile/mixer/` (profile set + two paths: own "Game" and "Chat" ports) | `~/.config/alsa-card-profile/mixer/` |
 
 After copying, restart the audio services and pick **Astro A50 Game** as the output:
